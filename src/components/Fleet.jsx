@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Fuel, Settings2 } from 'lucide-react';
+import API_BASE_URL from '../apiConfig';
 
 const Fleet = ({ searchFilters, onRentClick }) => {
   const [cars, setCars] = useState([]);
@@ -9,7 +10,7 @@ const Fleet = ({ searchFilters, onRentClick }) => {
   useEffect(() => {
     const fetchCars = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/cars');
+        const res = await fetch(`${API_BASE_URL}/cars`);
         const data = await res.json();
         // Use backend cars or fallback to hardcoded if none/error
         if (res.ok && data.data && data.data.length > 0) {

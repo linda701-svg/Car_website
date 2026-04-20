@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle, AlertCircle, ArrowLeft, Users, Fuel, Settings2, Calendar, User, Mail, Phone } from 'lucide-react';
+import API_BASE_URL from '../apiConfig';
 
 const BookNowPage = ({ car, setPage }) => {
   const [formData, setFormData] = useState({
@@ -52,7 +53,7 @@ const BookNowPage = ({ car, setPage }) => {
     setStatus({ type: '', message: '' });
 
     try {
-      const res = await fetch('http://localhost:5000/api/bookings', {
+      const res = await fetch(`${API_BASE_URL}/bookings`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

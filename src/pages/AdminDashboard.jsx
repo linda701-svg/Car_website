@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LayoutDashboard, Car, MessageSquare, Trash2, CheckCircle, Clock, Home, Plus, Edit2, X, Mail, Eye, Phone, LogOut } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import API_BASE_URL from '../apiConfig';
 
 const AdminDashboard = ({ setPage, onLogout }) => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -20,10 +21,10 @@ const AdminDashboard = ({ setPage, onLogout }) => {
       setLoading(true);
       try {
         const [bookingsRes, contactsRes, carsRes, subRes] = await Promise.all([
-          fetch('http://localhost:5000/api/bookings'),
-          fetch('http://localhost:5000/api/contact'),
-          fetch('http://localhost:5000/api/cars'),
-          fetch('http://localhost:5000/api/newsletter')
+          fetch(`${API_BASE_URL}/bookings`),
+          fetch(`${API_BASE_URL}/contact`),
+          fetch(`${API_BASE_URL}/cars`),
+          fetch(`${API_BASE_URL}/newsletter`)
         ]);
         
         if (!bookingsRes.ok || !contactsRes.ok || !carsRes.ok || !subRes.ok) throw new Error('Backend not running');
@@ -70,7 +71,7 @@ const AdminDashboard = ({ setPage, onLogout }) => {
   const handleDeleteSubscriber = async (id) => {
     if (!window.confirm('Are you sure you want to remove this subscriber?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/newsletter/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/newsletter/${id}`, { method: 'DELETE' });
       if (res.ok) setSubscribers(subscribers.filter(sub => sub._id !== id));
     } catch (error) {
       if (usingMockData) setSubscribers(subscribers.filter(sub => sub._id !== id));
@@ -81,7 +82,7 @@ const AdminDashboard = ({ setPage, onLogout }) => {
     if (!window.confirm('Are you sure you want to delete this message?')) return;
     
     try {
-      const res = await fetch(`http://localhost:5000/api/contact/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/contact/${id}`, { method: 'DELETE' });
       if (res.ok) setContacts(contacts.filter(contact => contact._id !== id));
     } catch (error) {
       if (usingMockData) setContacts(contacts.filter(contact => contact._id !== id));
@@ -91,7 +92,7 @@ const AdminDashboard = ({ setPage, onLogout }) => {
   const handleDeleteBooking = async (id) => {
     if (!window.confirm('Are you sure you want to delete this booking?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/bookings/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/bookings/${id}`, { method: 'DELETE' });
       if (res.ok) setBookings(bookings.filter(b => b._id !== id));
     } catch (error) {
       if (usingMockData) setBookings(bookings.filter(b => b._id !== id));
@@ -119,7 +120,7 @@ const AdminDashboard = ({ setPage, onLogout }) => {
       delete payload._id; // Ensure _id is not in update body
 
       if (editingCarId) {
-        const res = await fetch(`http://localhost:5000/api/cars/${editingCarId}`, {
+        const res = await fetch(`${API_BASE_URL}/cars/${editingCarId}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -130,7 +131,7 @@ const AdminDashboard = ({ setPage, onLogout }) => {
           handleCancelEdit();
         }
       } else {
-        const res = await fetch('http://localhost:5000/api/cars', {
+        const res = await fetch(`${API_BASE_URL}/cars`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(newCar)
@@ -167,7 +168,7 @@ const AdminDashboard = ({ setPage, onLogout }) => {
   const handleDeleteCar = async (id) => {
     if (!window.confirm('Delete this car?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/cars/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/cars/${id}`, { method: 'DELETE' });
       if (res.ok) setFleetCars(fleetCars.filter(car => car._id !== id));
     } catch (error) {
       if (usingMockData) setFleetCars(fleetCars.filter(car => car._id !== id));

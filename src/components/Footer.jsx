@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Facebook, Twitter, Linkedin, Instagram, Mail, ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import API_BASE_URL from '../apiConfig';
 
 const Footer = ({ setPage }) => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -11,7 +12,7 @@ const Footer = ({ setPage }) => {
     e.preventDefault();
     if (!email) return;
     try {
-      const res = await fetch('http://localhost:5000/api/newsletter', {
+      const res = await fetch(`${API_BASE_URL}/newsletter`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })

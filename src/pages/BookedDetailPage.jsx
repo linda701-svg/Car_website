@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Calendar, User, Mail, Car, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import API_BASE_URL from '../apiConfig';
 
 const BookedDetailPage = () => {
   const [email, setEmail] = useState('');
@@ -18,7 +19,7 @@ const BookedDetailPage = () => {
     setError('');
     
     try {
-      const res = await fetch(`http://localhost:5000/api/bookings`);
+      const res = await fetch(`${API_BASE_URL}/bookings`);
       const data = await res.json();
       
       if (res.ok) {
